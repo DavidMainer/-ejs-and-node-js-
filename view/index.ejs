@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Users</title>
+</head>
+<body>
+  <style>
+    body { background-color: wheat; display: flex; height: 100vh; justify-content: center; align-items: center; margin: 0; }
+    div { display: grid; justify-content: center; align-items: center; }
+    table { margin-top: 20px; border-collapse: collapse; }
+    td, th { border: 1px solid #333; padding: 8px 16px; }
+  </style>
+
+  <div>
+    <form class="form" method="POST" action="/login">
+      <span class="login">Login</span>
+      <input type="text" name="username">
+      <span class="email">Email</span>
+      <input type="email" name="email">
+      <span class="pass">Password</span>
+      <input type="password" name="password">
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- EJS: loop over users passed from server -->
+    <table>
+      <tr><th>Username</th><th>Email</th></tr>
+      <% users.forEach(user => { %>
+        <tr>
+          <td><%= user.username %></td>
+          <td><%= user.email %></td>
+        </tr>
+      <% }); %>
+    </table>
+  </div>
+
+  <script src="/index.js"></script>
+</body>
+</html>   
